@@ -15,7 +15,6 @@ interface AgentInsight {
 
 export default function AgentDashboard() {
   const [insights, setInsights] = useState<AgentInsight[]>([]);
-  const [loading, setLoading] = useState(true);
   const [recentActivity, setRecentActivity] = useState<any[]>([]);
 
   useEffect(() => {
@@ -58,10 +57,8 @@ export default function AgentDashboard() {
         },
       ];
       setInsights(mockInsights);
-      setLoading(false);
     } catch (error) {
       console.error('Failed to fetch dashboard data:', error);
-      setLoading(false);
     }
   };
 

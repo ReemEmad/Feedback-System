@@ -51,7 +51,7 @@ interface ChatWidgetProps {
 
 export default function ChatWidget({
   employeeId,
-  employeeName,
+  employeeName: _employeeName,
   position = 'bottom-right',
   autoOpen = false,
 }: ChatWidgetProps) {
@@ -493,7 +493,7 @@ export default function ChatWidget({
                   
                   {aiSuggestions
                     .filter((_, idx) => !dismissedSuggestions.has(idx))
-                    .map((suggestion, originalIdx) => {
+                    .map((suggestion) => {
                       const actualIdx = aiSuggestions.findIndex((s, i) => 
                         !dismissedSuggestions.has(i) && 
                         aiSuggestions.filter((_, idx) => !dismissedSuggestions.has(idx)).indexOf(suggestion) === aiSuggestions.filter((_, idx) => !dismissedSuggestions.has(idx)).indexOf(s)

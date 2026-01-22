@@ -3,14 +3,13 @@ import { Sparkles, TrendingUp, AlertCircle, Lightbulb, Target, ArrowRight } from
 import api from '../services/api';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import { Badge } from './ui/badge';
-import { Button } from './ui/button';
 
 interface AIInsightsPanelProps {
   employeeId: number;
   type?: 'employee' | 'manager';
 }
 
-export default function AIInsightsPanel({ employeeId, type = 'employee' }: AIInsightsPanelProps) {
+export default function AIInsightsPanel({ employeeId }: AIInsightsPanelProps) {
   const [insights, setInsights] = useState<any[]>([]);
   const [developmentPlan, setDevelopmentPlan] = useState<any>(null);
   const [predictions, setPredictions] = useState<any[]>([]);

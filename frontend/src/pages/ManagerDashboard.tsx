@@ -4,7 +4,7 @@ import api from '../services/api';
 import { Loader2 } from 'lucide-react';
 import { Chart as ChartJS, ArcElement, CategoryScale, LinearScale, BarElement, LineElement, PointElement, Title as ChartTitle, Tooltip, Legend } from 'chart.js';
 import { Doughnut, Bar } from 'react-chartjs-2';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '../components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/ui/tabs';
 import { Button } from '../components/ui/button';
 
@@ -14,7 +14,6 @@ export default function ManagerDashboard() {
   const { user } = useAuth();
   const [loading, setLoading] = useState(true);
   const [teamAnalytics, setTeamAnalytics] = useState<any>(null);
-  const [overallStats, setOverallStats] = useState<any>(null);
   const [completionRates, setCompletionRates] = useState<any>(null);
   const [needsAttention, setNeedsAttention] = useState<any[]>([]);
 
@@ -28,7 +27,7 @@ export default function ManagerDashboard() {
     try {
       setLoading(true);
 
-      const [teamRes, statsRes, completionRes, attentionRes] = await Promise.all([
+      const [teamRes, , completionRes, attentionRes] = await Promise.all([
         api.get(`/analytics/team/${user?.id}`),
         api.get('/analytics/overall'),
         api.get('/analytics/completion-rates'),
@@ -36,7 +35,6 @@ export default function ManagerDashboard() {
       ]);
 
       setTeamAnalytics(teamRes.data);
-      setOverallStats(statsRes.data);
       setCompletionRates(completionRes.data);
       setNeedsAttention(attentionRes.data.filter((emp: any) => emp.manager_id === user?.id));
     } catch (error) {
