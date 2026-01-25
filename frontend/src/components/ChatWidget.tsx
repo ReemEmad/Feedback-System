@@ -68,7 +68,7 @@ export default function ChatWidget({
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [requesterRole, setRequesterRole] = useState<string>('General');
   const messagesEndRef = useRef<HTMLDivElement>(null);
-  const typingTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const typingTimeoutRef = useRef<number | null>(null);
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
