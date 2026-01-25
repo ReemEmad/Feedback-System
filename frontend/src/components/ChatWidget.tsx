@@ -189,7 +189,7 @@ export default function ChatWidget({
     if (currentQuestion) {
       typingTimeoutRef.current = setTimeout(() => {
         analyzeWithAI(newValue, currentQuestion.id);
-      }, 1000); // Wait 1 second after user stops typing
+      }, 1000) as unknown as number; // Wait 1 second after user stops typing
     }
   };
 
