@@ -308,7 +308,7 @@ export default function EmployeeDashboard() {
                 Personalized recommendations and insights powered by our AI agents
               </p>
             </div>
-            <AIInsightsPanel employeeId={user.id} type="employee" />
+            <AIInsightsPanel employeeId={user.id} />
           </div>
         )}
       </div>

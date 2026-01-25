@@ -6,7 +6,6 @@ import { Badge } from './ui/badge';
 
 interface AIInsightsPanelProps {
   employeeId: number;
-  type?: 'employee' | 'manager';
 }
 
 export default function AIInsightsPanel({ employeeId }: AIInsightsPanelProps) {

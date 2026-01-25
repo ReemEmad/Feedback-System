@@ -51,7 +51,7 @@ interface ChatWidgetProps {
 
 export default function ChatWidget({
   employeeId,
-  employeeName: _employeeName,
+  employeeName: _,
   position = 'bottom-right',
   autoOpen = false,
 }: ChatWidgetProps) {
